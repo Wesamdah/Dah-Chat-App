@@ -86,7 +86,7 @@ export default function Home() {
 
           <a
             className="flex h-14 w-full items-center justify-center rounded-2xl border-2 border-zinc-200 px-5 text-zinc-600 transition-all hover:border-zinc-300 hover:bg-zinc-50 md:w-[180px] dark:border-zinc-800 dark:text-zinc-400 dark:hover:bg-zinc-800"
-            href="https://github.com/"
+            href="https://github.com/Wesamdah/Dah-Chat-App"
             target="_blank"
             rel="noopener noreferrer"
           >
