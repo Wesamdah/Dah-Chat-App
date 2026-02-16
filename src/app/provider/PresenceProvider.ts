@@ -14,7 +14,7 @@ export default function PresenceProvider({
     lastStateRef.current = state;
 
     try {
-      await fetch("/api/presence", {
+      await fetch("https://dah-chat-app.vercel.app/api/presence", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ state }),

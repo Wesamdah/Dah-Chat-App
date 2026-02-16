@@ -56,9 +56,12 @@ export default function ChatRoom({
 
     seenInFlightRef.current = true;
     try {
-      await fetch(`/api/conversations/${conversationId}/seen`, {
-        method: "POST",
-      });
+      await fetch(
+        `https://dah-chat-app.vercel.app/api/conversations/${conversationId}/seen`,
+        {
+          method: "POST",
+        },
+      );
     } finally {
       setTimeout(() => (seenInFlightRef.current = false), 400);
     }
@@ -73,7 +76,7 @@ export default function ChatRoom({
       try {
         setLoading(true);
         const res = await fetch(
-          `/api/conversations/${conversationId}/messages?limit=20`,
+          `https://dah-chat-app.vercel.app/api/conversations/${conversationId}/messages?limit=20`,
         );
         const data = await res.json();
         if (!res.ok) throw new Error(data?.error || "Failed to load messages");

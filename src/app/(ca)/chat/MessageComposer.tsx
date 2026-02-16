@@ -33,7 +33,7 @@ export default function MessageComposer({ conversationId, onSent }: Props) {
     requestAbort.current = new AbortController();
 
     try {
-      await fetch("/api/typing/start", {
+      await fetch("https://dah-chat-app.vercel.app/api/typing/start", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ conversationId }),
@@ -49,7 +49,7 @@ export default function MessageComposer({ conversationId, onSent }: Props) {
     requestAbort.current = new AbortController();
 
     try {
-      await fetch("/api/typing/stop", {
+      await fetch("https://dah-chat-app.vercel.app/api/typing/stop", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ conversationId }),
@@ -105,7 +105,7 @@ export default function MessageComposer({ conversationId, onSent }: Props) {
       typingTimeout.current = null;
     }
 
-    const res = await fetch("/api/messages", {
+    const res = await fetch("https://dah-chat-app.vercel.app/api/messages", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ content: trimmed, conversationId }),

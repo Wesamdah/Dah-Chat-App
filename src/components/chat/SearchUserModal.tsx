@@ -11,7 +11,7 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
-import { Search, Plus } from "lucide-react";
+import { Plus } from "lucide-react";
 import { findOrCreateConversationByEmail } from "@/lib/searchConverstaion/quires";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
@@ -34,7 +34,9 @@ export function SearchUserModal() {
       setOpen(false);
       setEmail("");
 
-      router.push(`/chat/${result.conversation.id}`);
+      router.push(
+        `https://dah-chat-app.vercel.app/chat/${result.conversation.id}`,
+      );
     }
     setLoading(false);
   };

@@ -26,7 +26,10 @@ export function LogoutButton() {
     setIsLoggingOut(true);
     setError(null);
     try {
-      const res = await fetch("/api/auth/logout", { method: "POST" });
+      const res = await fetch(
+        "https://dah-chat-app.vercel.app/api/auth/logout",
+        { method: "POST" },
+      );
       if (res.ok) {
         const pusher = getPusherClient();
         pusher?.disconnect();

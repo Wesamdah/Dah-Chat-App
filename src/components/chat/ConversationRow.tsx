@@ -47,7 +47,7 @@ export default React.memo(function ConversationRow({
 
   return (
     <Link
-      href={`/chat/${conversation.id}`}
+      href={`https://dah-chat-app.vercel.app/chat/${conversation.id}`}
       className={cn(
         "flex items-center gap-3 rounded-lg p-2 transition",
         isActive ? "bg-muted" : "hover:bg-muted/60",

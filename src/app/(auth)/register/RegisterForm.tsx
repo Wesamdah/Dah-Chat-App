@@ -62,11 +62,14 @@ export default function RegisterForm() {
     setServerError(null);
     await new Promise((resolve) => setTimeout(resolve, 2000));
 
-    const res = await fetch("/api/auth/register", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(values),
-    });
+    const res = await fetch(
+      "https://dah-chat-app.vercel.app/api/auth/register",
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(values),
+      },
+    );
 
     const data = await res.json().catch(() => null);
 

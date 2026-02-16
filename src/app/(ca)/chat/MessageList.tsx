@@ -48,7 +48,7 @@ export default function MessageList({
 
     try {
       const res = await fetch(
-        `/api/conversations/${conversationId}/messages?cursor=${nextCursor}&limit=20`,
+        `https://dah-chat-app.vercel.app/api/conversations/${conversationId}/messages?cursor=${nextCursor}&limit=20`,
       );
 
       const data = await res.json();
