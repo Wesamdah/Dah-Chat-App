@@ -1,0 +1,115 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client"
+  output   = "../prisma-client/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+
+//npx prisma migrate dev --name init // to create the database and run the first migration
+
+//npx prisma generate // to generate the prisma client after editing the schema
+
+//npx prisma db seed // to run the seed file
+
+//npx prisma studio // to open the prisma studio
+
+model User {
+    id Int @id @default(autoincrement())
+    name String
+    email String @unique
+    password String
+
+  isOnline Boolean @default(false)
+  lastSeen DateTime?
+
+    createdAt DateTime @default(now())
+    updatedAt DateTime @updatedAt
+
+    messages Message[] @relation("MessageSender")
+    seenMessages MessageSeen[]
+    conversationUsers ConversationUser[]
+
+  }
+
+
+  model Conversation {
+    id Int @id @default(autoincrement())
+    lastMessageId Int?
+    createdAt DateTime @default(now())
+    updatedAt DateTime @updatedAt
+
+    messages Message[] @relation("ConversationMessages")
+    users ConversationUser[]
+    lastMessage Message? @relation("LastMessage", fields: [lastMessageId], references: [id])
+  }
+
+  model ConversationUser {
+    id Int @id @default(autoincrement())
+    userId Int
+    conversationId Int
+    joinedAt DateTime @default(now())
+    
+    user User @relation(fields: [userId],references: [id])
+    conversation Conversation @relation(fields: [conversationId],references: [id])
+
+    @@unique([userId,conversationId])
+  }
+
+  model Message {
+    id Int @id @default(autoincrement())
+    content String
+    senderId Int
+    conversationId Int
+    createdAt DateTime @default(now())
+    updatedAt DateTime @updatedAt
+
+
+    sender User @relation("MessageSender",fields: [senderId],references: [id])
+    conversation Conversation @relation("ConversationMessages",fields: [conversationId],references: [id])
+
+    attachments MessageAttachment[]
+    seenBy MessageSeen[]
+    lastForConversation Conversation[] @relation("LastMessage")
+
+
+  }
+
+  enum FileType {
+    IMAGE
+    VIDEO
+    AUDIO
+    DOCUMENT
+  }
+
+  model MessageAttachment {
+    id Int @id @default(autoincrement())
+    type FileType
+    url String
+    fileName String
+    fileSize Int
+    messageId Int
+    createdAt DateTime @default(now())
+    updatedAt DateTime @updatedAt
+
+    message Message @relation(fields: [messageId],references: [id])
+  }
+
+  model MessageSeen {
+    id Int @id @default(autoincrement())
+    messageId Int
+    userId Int
+    seenAt DateTime @default(now())
+
+    message Message @relation(fields: [messageId],references: [id])
+    user User @relation(fields: [userId],references: [id])
+    @@unique([messageId,userId])
+  }
